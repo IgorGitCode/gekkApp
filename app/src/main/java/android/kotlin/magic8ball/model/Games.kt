@@ -3,8 +3,8 @@ package android.kotlin.magic8ball.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity
-data class Games(
+@Entity(tableName = "games")
+data class Game(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val name: String,
     val played: Boolean,

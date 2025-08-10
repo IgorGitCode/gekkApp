@@ -3,8 +3,9 @@ package android.kotlin.magic8ball.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity
-data class Tvs(
+
+@Entity(tableName = "tvs")
+data class Tv(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val name: String,
     val watched: Boolean,
