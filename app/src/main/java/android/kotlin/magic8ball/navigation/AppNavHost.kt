@@ -11,8 +11,8 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     NavHost(navController, startDestination = "home") {
         composable("home") { HomeScreen(navController) }
         composable("Movies") { MoviesScreen(navController) }
-        composable("TVs") { TVsScreen(navController) }
-        composable("Books") { BooksScreen(navController) }
-        composable("Games") { GamesScreen(navController) }
+        //composable("TVs") { TVsScreen(navController) }
+        //composable("Books") { BooksScreen(navController) }
+        //composable("Games") { GamesScreen(navController) }
     }
 }

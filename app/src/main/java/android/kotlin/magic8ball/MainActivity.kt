@@ -16,71 +16,30 @@ import androidx.room.Room
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    lateinit var db: AppDatabase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        db = Room.databaseBuilder(
+            applicationContext,
+            AppDatabase::class.java, "mydb.db"
+        ).build()
+
         enableEdgeToEdge()
         setContent {
             Magic8BallTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     AppNavHost()
+                    innerPadding
                 }
             }
         }
+
         lifecycleScope.launch {
-            db.moviesDao().insert((Movie(name = "vingadores", watched = true, date = "2019", annotations = "surreal")))
+            db.moviesDao().insert(Movie(name = "vingadores", watched = true, date = "2019", annotations = "surreal"))
             val movies = db.moviesDao().getAll()
         }
     }
-
-    val db = Room.databaseBuilder(
-        applicationContext,
-        AppDatabase::class.java, "mydb.db"
-    ).build()
-
 }
-
-//@Composable
-//fun App(name: String, modifier: Modifier = Modifier) {
-//    val message = remember { mutableStateOf("") }
-//    Column(
-//        modifier = modifier.fillMaxSize(),
-//        horizontalAlignment = Alignment.CenterHorizontally,
-//        verticalArrangement = Arrangement.Center
-//    ) {
-//        Text(
-//            text = "fluxo",
-//            style = MaterialTheme.typography.titleMedium,
-//            fontWeight = FontWeight.Bold,
-//            modifier = modifier
-//        )
-//        Text(
-//            text = "Inabalavel como uma montanha",
-//            style = MaterialTheme.typography.bodyMedium
-//        )
-//        Text(
-//            text = message.value,
-//            style = MaterialTheme.typography.titleLarge,
-//            fontWeight = FontWeight.Bold
-//        )
-//        Button(
-//            onClick = {
-//                val results = listOf("SP", "PR", "CE?")
-//                val index = Random.Default.nextInt(results.size)
-//
-//                message.value = results[index]
-//            },
-//
-//        ) {
-//            Text("you, always you")
-//        }
-//    }
-//
-//}
-
-//@Preview(showBackground = true)
-//@Composable
-//fun GreetingPreview() {
-//    Magic8BallTheme {
-//        App("Android")
-//    }
-//}
