@@ -1,8 +1,7 @@
-package android.kotlin.magic8ball.model
+package android.kotlin.magic8ball.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-
 
 @Entity(tableName = "tvs")
 data class Tv(
