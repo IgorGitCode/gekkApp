@@ -1,4 +1,4 @@
-package android.kotlin.magic8ball.components
+package android.kotlin.magic8ball.components.movie
 
 import android.kotlin.magic8ball.entity.Movie
 import androidx.compose.foundation.ExperimentalFoundationApi

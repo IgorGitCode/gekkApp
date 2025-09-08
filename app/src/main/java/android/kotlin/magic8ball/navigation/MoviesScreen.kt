@@ -1,8 +1,8 @@
 package android.kotlin.magic8ball.navigation
 
-import android.kotlin.magic8ball.components.AddButtonComponent
-import android.kotlin.magic8ball.components.EditMovieDialog
-import android.kotlin.magic8ball.components.MovieCardComponent
+import android.kotlin.magic8ball.components.movie.AddButtonComponent
+import android.kotlin.magic8ball.components.movie.EditMovieDialog
+import android.kotlin.magic8ball.components.movie.MovieCardComponent
 import android.kotlin.magic8ball.entity.Movie
 import android.kotlin.magic8ball.viewModel.MoviesViewModel
 import androidx.compose.foundation.layout.Arrangement

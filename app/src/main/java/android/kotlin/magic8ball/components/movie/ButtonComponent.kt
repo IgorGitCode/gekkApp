@@ -1,4 +1,4 @@
-package android.kotlin.magic8ball.components
+package android.kotlin.magic8ball.components.movie
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
