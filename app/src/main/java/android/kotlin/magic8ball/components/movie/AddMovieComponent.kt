@@ -19,7 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 @Composable
-fun AddButtonComponent(viewModel: MoviesViewModel) {
+fun AddMovieComponent(viewModel: MoviesViewModel) {
     val viewModel = viewModel
     var movieName by remember { mutableStateOf("") }
 

@@ -1,6 +1,6 @@
 package android.kotlin.magic8ball.DAO
 
-import android.kotlin.magic8ball.entity.Movie
+import android.kotlin.magic8ball.entity.Game
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -13,7 +13,7 @@ interface GamesDao {
     @Insert
     suspend fun insert(game: Game)
 
-    @Query("SELECT * FROM Games")
+    @Query("SELECT * FROM games")
     fun getAll(): Flow<List<Game>>
 
     @Delete

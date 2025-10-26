@@ -1,6 +1,6 @@
 package android.kotlin.magic8ball.navigation
 
-import android.kotlin.magic8ball.components.movie.AddButtonComponent
+import android.kotlin.magic8ball.components.movie.AddMovieComponent
 import android.kotlin.magic8ball.components.movie.EditMovieDialog
 import android.kotlin.magic8ball.components.movie.MovieCardComponent
 import android.kotlin.magic8ball.entity.Movie
@@ -56,7 +56,7 @@ fun MoviesScreen(navController: NavController, viewModel: MoviesViewModel) {
                 .padding(padding)
                 .padding(16.dp)
         ) {
-            AddButtonComponent(viewModel)
+            AddMovieComponent(viewModel)
 
             Spacer(modifier = Modifier.height(16.dp))
 

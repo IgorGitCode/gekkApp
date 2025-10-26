@@ -31,7 +31,7 @@ class MoviesViewModel(private val dao: MoviesDao) : ViewModel() {
 
     fun updateMovie(movie: Movie) {
         viewModelScope.launch {
-            dao.update(movie)
+            dao.update(movie) //update to updateMovie name func
         }
     }
 }

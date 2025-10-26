@@ -10,6 +10,6 @@ data class Game(
     val played: Boolean,
     val playing: Boolean,
     val date: String,
-    val annotation: String
+    val annotations: String
     //val dlc
 )

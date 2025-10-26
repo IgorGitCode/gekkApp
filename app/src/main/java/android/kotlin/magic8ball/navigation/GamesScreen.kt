@@ -1,12 +1,10 @@
 package android.kotlin.magic8ball.navigation
 
-package android.kotlin.magic8ball.navigation
-
-import android.kotlin.magic8ball.components.movie.AddButtonComponent
-import android.kotlin.magic8ball.components.movie.EditMovieDialog
-import android.kotlin.magic8ball.components.movie.MovieCardComponent
-import android.kotlin.magic8ball.entity.Movie
-import android.kotlin.magic8ball.viewModel.MoviesViewModel
+import android.kotlin.magic8ball.components.games.AddGameComponent
+import android.kotlin.magic8ball.components.games.EditGameComponent
+import android.kotlin.magic8ball.components.games.GameCardComponent
+import android.kotlin.magic8ball.entity.Game
+import android.kotlin.magic8ball.viewModel.GamesViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,25 +29,26 @@ import androidx.compose.ui.Modifier
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GamesScreen(navController: NavController, viewModel: MoviesViewModel) {
+fun GamesScreen(navController: NavController, viewModel: GamesViewModel) {
 
-    val movies by viewModel.movies.collectAsState(initial = emptyList())
-    var movieToEdit by remember { mutableStateOf<Movie?>(null) }
+    val games by viewModel.games.collectAsState(initial = emptyList())
+    var gameToEdit by remember { mutableStateOf<Game?>(null) }
 
-    movieToEdit?.let { movie ->
-        EditMovieDialog(
-            movie = movie,
-            onDismiss = { movieToEdit = null },
-            onConfirm = { updateMovie ->
-                viewModel.updateMovie(updateMovie)
-                movieToEdit = null
+    gameToEdit?.let { game ->
+        EditGameComponent(
+            game = game,
+            onDismiss = { gameToEdit = null },
+            onConfirm = { updateGame ->
+                viewModel.updateGame(game)
+                println("HERE IM I")
+                gameToEdit = null
             }
         )
     }
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Movies List") })
+            TopAppBar(title = { Text("Games List") })
         }
     ) { padding ->
         Column(
@@ -58,7 +57,7 @@ fun GamesScreen(navController: NavController, viewModel: MoviesViewModel) {
                 .padding(padding)
                 .padding(16.dp)
         ) {
-            AddButtonComponent(viewModel)
+            AddGameComponent(viewModel)
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -66,11 +65,11 @@ fun GamesScreen(navController: NavController, viewModel: MoviesViewModel) {
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(movies) { movie ->
-                    MovieCardComponent(
-                        movie = movie,
-                        onDelete = { viewModel.deleteMovie(it) },
-                        onEdit = { movieToEdit = movie }
+                items(games) { game ->
+                    GameCardComponent(
+                        game = game,
+                        onDelete = { viewModel.deleteGame(it) },
+                        onEdit = { gameToEdit = game }
                     )
                 }
             }

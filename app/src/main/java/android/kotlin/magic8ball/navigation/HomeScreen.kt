@@ -1,6 +1,6 @@
 package android.kotlin.magic8ball.navigation
 
-import android.kotlin.magic8ball.components.movie.ButtonComponent
+import android.kotlin.magic8ball.components.ButtonComponent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
